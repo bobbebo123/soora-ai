@@ -39,18 +39,20 @@ jobs:
           ls -l "$HOME/keys/soora-release.jks"
       - name: Generate Android project
         run: |
+          set -x
           mkdir -p twa
           cp twa-manifest.json twa/
           cd twa
-          yes '' | bubblewrap update --skipVersionUpgrade || true
+          printf '%s\n' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' | bubblewrap update --skipVersionUpgrade || true
           ls -la
       - name: Build signed APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          set -x
           cd twa
-          yes '' | bubblewrap build --skipPwaValidation
+          printf '%s\n' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' | bubblewrap build --skipPwaValidation
           ls -la
       - uses: actions/upload-artifact@v4
         with:
